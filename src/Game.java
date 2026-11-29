@@ -1,0 +1,74 @@
+import java.util.ArrayList;
+
+public class Game {
+    private final String date;
+    private final String location;
+    private final int playerLimit;
+    private final ArrayList<Player> players;
+
+    public Game(String date, String location, int playerLimit) {
+        this.date = date;
+        this.location = location;
+        this.playerLimit = playerLimit;
+        this.players = new ArrayList<>();
+    }
+
+    public boolean addPlayer(String name) {
+       if (findPlayer(name) != null) {
+        return false;
+       }
+       players.add(new Player(name));
+       return true;
+    }
+
+    public Player findPlayer(String name) {
+        for (Player p : players) {
+            if (p.getName().equalsIgnoreCase(name)) {
+                return p;
+            }
+        }
+        return null;
+    }
+
+    public boolean confirmPlayer(Player player) {
+        if (isFull()) {
+            return false;
+        }
+        player.setConfirmed((true));
+        return true;
+    }
+
+    public int getConfirmedCount() {
+        int count = 0;
+        for (Player p : players) {
+            if (p.isConfirmed()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public int getOpenSpots() {
+        return playerLimit - getConfirmedCount();
+    }
+
+    public boolean isFull() {
+        return getOpenSpots() == 0;
+    }
+
+    public ArrayList<Player> getPlayers() {
+        return players;
+    }
+
+    public String getDate() {
+        return date;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public int getPlayerLimit() {
+        return playerLimit;
+    }
+}
