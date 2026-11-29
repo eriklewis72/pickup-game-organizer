@@ -12,6 +12,15 @@ public class Main {
                 case "1":
                     createGame();
                     break;
+                case "2":
+                    addPlayer();
+                    break;
+                case "3":
+                    updateRsvp();
+                    break;
+                case "4":
+                    viewRoster();
+                    break;
                 case "5":
                     running = false;
                     System.out.println("Goodbye!");
@@ -43,4 +52,58 @@ public class Main {
         System.out.println("Game created: " + date + " at " 
             + location + " (" + limit + " players)");
     }
+
+    private static void addPlayer() {
+        System.out.print("Player name: ");
+        String name = scanner.nextLine();
+
+        if (game.addPlayer(name)) {
+            System.out.println(name + " added (not confirmed yet).");
+        } else {
+            System.out.println(name + " is already on the list.");
+        }
+    }
+
+    private static void updateRsvp() {
+        System.out.print("Player name: ");
+        String name = scanner.nextLine();
+        Player player = game.findPlayer(name);
+        if (player == null) {
+            System.out.println("No player named " + name + ".");
+            return;
+        }
+        System.out.print("Connfirm " + player.getName() + "? (y/n): ");
+        String answer = scanner.nextLine();
+        if (answer.equalsIgnoreCase("y")) {
+            if (game.confirmPlayer(player)) {
+                System.out.println(player.getName() + " is confirmed.");
+
+            } else {
+                System.out.println("Game is full. " + player.getName() + " was not confirmed.");
+            }
+        } else {
+            player.setConfirmed(false);
+            System.out.println(player.getName() + " is marked as not confirmed.");
+        }
+    }
+
+    private static void viewRoster() {
+        System.out.println("\nGame: " + game.getDate() + " at " + game.getLocation());
+        System.out.println("Confirmed (" + game.getConfirmedCount() + "/" + game.getPlayerLimit() + "):");
+        for (Player p : game.getPlayers()) {
+            if (p.isConfirmed()) {
+                System.out.println("  - " + p.getName());
+            }
+        }
+        System.out.println("Not confirmed:");
+        for (Player p : game.getPlayers()) {
+            if (!p.isConfirmed()) {
+                System.out.println("  - " + p.getName());
+            }
+        }
+        System.out.println("Open spots: " + game.getOpenSpots());
+
+    }
+
+
 }
