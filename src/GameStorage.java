@@ -5,8 +5,13 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 
+/* Saves the game to a text file and loads it back, so that the roster and other info 
+* isn't lost when the program closes. */
 public class GameStorage {
-    
+
+    // The file format is: line 1: data|location|limit.
+    // other lines: name|confirmed|skill
+    // Decided to use "|" instead of "," because names can have commas.
     public static boolean save(Game game, String filePath) {
         try (PrintWriter pw = new PrintWriter(new FileWriter(filePath))) {
             pw.println(game.getDate() + "|" + game.getLocation() + "|" + game.getPlayerLimit());

@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 
+/* This class represnts a single pickup soccer game and its roster. 
+* It holds the rules, like player limit only counting confirmed players. */
 public class Game {
     private final String date;
     private final String location;
@@ -21,6 +23,7 @@ public class Game {
         return true;
     }
 
+    // Case insensitive
     public Player findPlayer(String name) {
         for (Player p : players) {
             if (p.getName().equalsIgnoreCase(name)) {
@@ -30,11 +33,12 @@ public class Game {
         return null;
     }
 
+    // The limit only counts confirmed players.
     public boolean confirmPlayer(Player player) {
         if (isFull()) {
             return false;
         }
-        player.setConfirmed((true));
+        player.setConfirmed(true);
         return true;
     }
 

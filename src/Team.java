@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 
+/* One of the two teams that were made with confirmed players. It contains 
+* a total skill level for the team, so that teams can be compared. */
 public class Team {
     private final String name;
     private final ArrayList<Player> players = new ArrayList<>();

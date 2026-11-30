@@ -1,8 +1,11 @@
+/* This class represents one player on the game's list. It includes their
+* name, skill level and whether they've confirmed they're coming. */
+
 public class Player {
     private final String name;
     private boolean confirmed;
     private final int skill;
-    
+
     public Player(String name, int skill) {
         this.name = name;
         this.confirmed = false;
@@ -32,5 +35,5 @@ public class Player {
         } else {
             return name + " (skill " + skill + ", not confirmed)";
         }
-    }   
+    }
 }
