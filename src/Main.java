@@ -82,18 +82,20 @@ public class Main {
         }
         String date = readNonEmpty("Date (e.g. 12/05): ");
         String location = readNonEmpty("Location: ");
-        int limit = readPositiveInt("Player limit: ");
+        int limit = readIntInRange("Player limit (2-22): ", 2, 22); // Capped at 22 to stay realistic
         game = new Game(date, location, limit);
         System.out.println("Game created: " + date + " at " + location + " (" + limit + " players)");
     }
 
     private static void addPlayer() {
         String name = readNonEmpty("Player name: ");
-        if (game.addPlayer(name)) {
-            System.out.println(name + " added (not confirmed yet).");
-        } else {
+        if (game.findPlayer(name) != null) {
             System.out.println(name + " is already on the list.");
+            return;
         }
+        int skill = readIntInRange("Skill level (1-5): ", 1, 5);
+        game.addPlayer(name, skill);
+        System.out.println(name + " added (not confirmed yet).");
     }
 
     private static void updateRsvp() {
@@ -126,13 +128,13 @@ public class Main {
         System.out.println("Confirmed (" + game.getConfirmedCount() + "/" + game.getPlayerLimit() + "):");
         for (Player p : game.getPlayers()) {
             if (p.isConfirmed()) {
-                System.out.println("  - " + p.getName());
+                System.out.println("  - " + p.getName() + " (skill " + p.getSkill() + ")");
             }
         }
         System.out.println("Not confirmed:");
         for (Player p : game.getPlayers()) {
             if (!p.isConfirmed()) {
-                System.out.println("  - " + p.getName());
+                System.out.println("  - " + p.getName() + " (skill " + p.getSkill() + ")");
             }
         }
         System.out.println("Open spots: " + game.getOpenSpots());
@@ -151,17 +153,16 @@ public class Main {
         }
     }
 
-    // parseInt throws an exception on input that cannot be converted, so we catch it and
-    // ask again instead of letting the whole program crash.
-    private static int readPositiveInt(String prompt) {
+    // One helper for every number the program asks 
+    private static int readIntInRange(String prompt, int min, int max) {
         while (true) {
             String input = readNonEmpty(prompt);
             try {
                 int number = Integer.parseInt(input);
-                if (number > 0) {
+                if (number >= min && number <= max) {
                     return number;
                 }
-                System.out.println("Must be greater than 0. Try again.");
+                System.out.println("Enter a number from " + min + " to " + max + ".");
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a whole number.");
             }

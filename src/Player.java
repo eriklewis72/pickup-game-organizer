@@ -1,14 +1,20 @@
 public class Player {
     private final String name;
     private boolean confirmed;
+    private final int skill;
     
-    public Player(String name) {
+    public Player(String name, int skill) {
         this.name = name;
         this.confirmed = false;
+        this.skill = skill;
     }
 
     public String getName() {
         return name;
+    }
+
+    public int getSkill() {
+        return skill;
     }
 
     public boolean isConfirmed() {
@@ -22,10 +28,9 @@ public class Player {
     @Override
     public String toString() {
         if (confirmed) {
-            return name + " (confirmed)";
+            return name + " (skill " + skill + ", confirmed)";
         } else {
-            return name + " (not confirmed)";
+            return name + " (skill " + skill + ", not confirmed)";
         }
-    }
-    
+    }   
 }

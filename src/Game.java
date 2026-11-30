@@ -13,12 +13,12 @@ public class Game {
         this.players = new ArrayList<>();
     }
 
-    public boolean addPlayer(String name) {
-       if (findPlayer(name) != null) {
-        return false;
-       }
-       players.add(new Player(name));
-       return true;
+    public boolean addPlayer(String name, int skill) {
+        if (findPlayer(name) != null) {
+            return false;
+        }
+        players.add(new Player(name, skill));
+        return true;
     }
 
     public Player findPlayer(String name) {
@@ -38,14 +38,18 @@ public class Game {
         return true;
     }
 
-    public int getConfirmedCount() {
-        int count = 0;
+    public ArrayList<Player> getConfirmedPlayers() {
+        ArrayList<Player> confirmed = new ArrayList<>();
         for (Player p : players) {
             if (p.isConfirmed()) {
-                count++;
+                confirmed.add(p);
             }
         }
-        return count;
+        return confirmed;
+    }
+
+    public int getConfirmedCount() {
+        return getConfirmedPlayers().size();
     }
 
     public int getOpenSpots() {
