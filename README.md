@@ -32,6 +32,7 @@ Example
 Input: create a game on 12/05 at Memorial Park with a limit of 4, add Alex (skill 5), Sam (4), Jordan (3), and Taylor (2), confirm all four, then view the roster and make teams. 
 
 Output:
+
 Game: 12/05 at Memorial Park
 Confirmed (4/4):
   - Alex (skill 5)
