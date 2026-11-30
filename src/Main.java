@@ -1,6 +1,8 @@
 import java.util.Scanner;
 import java.util.ArrayList;
 
+/* This class contains the terminal menu the organizer uses. It reads input, validates, 
+* and then calls Game to do any actual work. */
 public class Main {
     private static Scanner scanner = new Scanner(System.in);
     private static Game game = null;
@@ -68,8 +70,9 @@ public class Main {
         System.out.print("Choose an option: ");
     }
 
-    // Options 2-4 all need a game to work on. This checks for it so a nullPointerException
-    // doesn't occur. 
+    // Options 2-4 all need a game to work on. This checks for it so a
+    // NullPointerException
+    // doesn't occur.
     private static boolean gameExists() {
         if (game == null) {
             System.out.println("No game yet. Choose 1 to create a game first.");
@@ -79,20 +82,43 @@ public class Main {
     }
 
     private static void createGame() {
-        // The MVP only tracks one game, this gives a check to ask if the user 
-        // wants to erase the previous game. 
+        // The MVP only tracks one game, this gives a check to ask if the user
+        // wants to erase the previous game.
         if (game != null) {
             if (!askYesNo("A game already exists. Replace it? (y/n): ")) {
                 System.out.println("Kept the current game.");
                 return;
             }
         }
-        String date = readNonEmpty("Date (e.g. 12/05): ");
+        String date = readDate("Date (MM/DD): ");
         String location = readNonEmpty("Location: ");
-        int limit = readIntInRange("Player limit (2-22): ", 2, 22); 
-            // Capped at 22 to stay realistic. Starts at 2 because doesn't make sense to have a game with 1 player.
+        int limit = readIntInRange("Player limit (2-22): ", 2, 22);
+        // Capped at 22 to stay realistic. Starts at 2 because doesn't make sense to
+        // have a game with 1 player.
         game = new Game(date, location, limit);
         System.out.println("Game created: " + date + " at " + location + " (" + limit + " players)");
+    }
+
+    /* Validates dates and makes sure they're a real month and day in the expected format. 
+    * Feb 29 is allowed because no year is asked. */
+    private static String readDate(String prompt) {
+        int[] daysInMonth = { 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+        while (true) {
+            String input = readNonEmpty(prompt);
+            String[] parts = input.split("/");
+            if (parts.length == 2) {
+                try {
+                    int month = Integer.parseInt(parts[0]);
+                    int day = Integer.parseInt(parts[1]);
+                    if (month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth[month - 1]) {
+                        return input;
+                    }
+                } catch (NumberFormatException e) {
+                    
+                }
+            }
+            System.out.println("Enter a real date as MM/DD, like 12/05.");
+        }
     }
 
     private static void addPlayer() {
@@ -166,19 +192,24 @@ public class Main {
     }
 
     // Keeps asking until the user types something. trim() removes spaces so
-    // names with spaces at the end of start are considered the same. 
+    // names with spaces at the end or start are considered the same.
     private static String readNonEmpty(String prompt) {
         while (true) {
             System.out.print(prompt);
             String input = scanner.nextLine().trim();
-            if (!input.isEmpty()) {
+            // This is the regex for split so it would mess it up if the user inputs this. 
+            if (input.contains("|")) {
+                System.out.println("The | character isn't allowed. Try again.");
+            } else if (!input.isEmpty()) {
                 return input;
+            } else {
+                System.out.println("This can't be empty. Try again.");
             }
             System.out.println("This can't be empty. Try again.");
         }
     }
 
-    // One helper for every number the program asks 
+    // One helper for every number the program asks
     private static int readIntInRange(String prompt, int min, int max) {
         while (true) {
             String input = readNonEmpty(prompt);
