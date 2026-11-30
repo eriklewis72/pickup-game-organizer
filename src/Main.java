@@ -53,7 +53,7 @@ public class Main {
                     System.out.println("Goodbye!");
                     break;
                 default:
-                    System.out.println("Not a valid option. Enter a number from 1 to 5.");
+                    System.out.println("Not a valid option. Enter a number from 1 to 6.");
             }
         }
     }
