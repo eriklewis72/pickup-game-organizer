@@ -3,8 +3,13 @@ import java.util.Scanner;
 public class Main {
     private static Scanner scanner = new Scanner(System.in);
     private static Game game = null;
+    private static final String SAVE_FILE = "game-data.txt";
 
     public static void main(String[] args) {
+        game = GameStorage.load(SAVE_FILE);
+        if (game != null) {
+            System.out.println("Loaded saved game: " + game.getDate() + " at " + game.getLocation());
+        }
         boolean running = true;
         while (running) {
             printMenu();
@@ -29,6 +34,13 @@ public class Main {
                     }
                     break;
                 case "5":
+                    if (game != null) {
+                        if (GameStorage.save(game, SAVE_FILE)) {
+                            System.out.println("Game saved.");
+                        } else {
+                            System.out.println("Could not save the game.");
+                        }
+                    }
                     running = false;
                     System.out.println("Goodbye!");
                     break;
@@ -40,7 +52,7 @@ public class Main {
 
     private static void printMenu() {
         System.out.println();
-        System.out.println("=== Pickup Game Organizer ===");
+        System.out.println("Pickup Game Organizer");
         System.out.println("1. Create game");
         System.out.println("2. Add player");
         System.out.println("3. Update RSVP");
