@@ -25,7 +25,7 @@ public class GameStorage {
             if (header == null) {
                 return null;
             }
-            String[] gameParts = header.split("\\|"); // Escape sequence so it splits correctly
+            String[] gameParts = header.split("\\|"); // split() uses regex, | means "or" so it has to be escaped
             if (gameParts.length != 3) {
                 System.out.println("Save file is damaged. Starting with no game.");
                 return null;
