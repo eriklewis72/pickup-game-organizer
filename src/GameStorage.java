@@ -1,0 +1,51 @@
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+public class GameStorage {
+    
+    public static boolean save(Game game, String filePath) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(filePath))) {
+            pw.println(game.getDate() + "|" + game.getLocation() + "|" + game.getPlayerLimit());
+            for (Player p : game.getPlayers()) {
+                pw.println(p.getName() + "|" + p.isConfirmed());
+            }
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    public static Game load(String filePath) {
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+            String header = br.readLine();
+            if (header == null) {
+                return null;
+            }
+            String[] gameParts = header.split("\\|"); // Escape sequence so it splits correctly
+            if (gameParts.length != 3) {
+                System.out.println("Save file is damaged. Starting with no game.");
+                return null;
+            }
+            Game game = new Game(gameParts[0], gameParts[1], Integer.parseInt(gameParts[2]));
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] parts = line.split("\\|");
+                if (parts.length != 2) {
+                    continue;
+                }
+                game.addPlayer(parts[0]);
+                game.findPlayer(parts[0]).setConfirmed(Boolean.parseBoolean(parts[1]));
+            }
+            return game;
+        } catch (FileNotFoundException e) {
+            return null;
+        } catch (IOException | NumberFormatException e) {
+            System.out.println("Save file is damaged. Starting with no game.");
+            return null;
+        }
+    }
+}
