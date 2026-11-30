@@ -99,8 +99,11 @@ public class Main {
         System.out.println("Game created: " + date + " at " + location + " (" + limit + " players)");
     }
 
-    /* Validates dates and makes sure they're a real month and day in the expected format. 
-    * Feb 29 is allowed because no year is asked. */
+    /*
+     * Validates dates and makes sure they're a real month and day in the expected
+     * format.
+     * Feb 29 is allowed because no year is asked.
+     */
     private static String readDate(String prompt) {
         int[] daysInMonth = { 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
         while (true) {
@@ -114,7 +117,7 @@ public class Main {
                         return input;
                     }
                 } catch (NumberFormatException e) {
-                    
+
                 }
             }
             System.out.println("Enter a real date as MM/DD, like 12/05.");
@@ -197,7 +200,8 @@ public class Main {
         while (true) {
             System.out.print(prompt);
             String input = scanner.nextLine().trim();
-            // This is the regex for split so it would mess it up if the user inputs this. 
+            // | seperates fields in the save file, so allowing it would split
+            // line wrong and corrupt the file on the next load.
             if (input.contains("|")) {
                 System.out.println("The | character isn't allowed. Try again.");
             } else if (!input.isEmpty()) {
@@ -205,7 +209,6 @@ public class Main {
             } else {
                 System.out.println("This can't be empty. Try again.");
             }
-            System.out.println("This can't be empty. Try again.");
         }
     }
 
