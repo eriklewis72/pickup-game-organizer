@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class Main {
     private static Scanner scanner = new Scanner(System.in);
@@ -34,6 +35,11 @@ public class Main {
                     }
                     break;
                 case "5":
+                    if (gameExists()) {
+                        makeTeams();
+                    }
+                    break;
+                case "6":
                     if (game != null) {
                         if (GameStorage.save(game, SAVE_FILE)) {
                             System.out.println("Game saved.");
@@ -57,7 +63,8 @@ public class Main {
         System.out.println("2. Add player");
         System.out.println("3. Update RSVP");
         System.out.println("4. View roster");
-        System.out.println("5. Exit");
+        System.out.println("5. Make teams");
+        System.out.println("6. Exit");
         System.out.print("Choose an option: ");
     }
 
@@ -138,6 +145,23 @@ public class Main {
             }
         }
         System.out.println("Open spots: " + game.getOpenSpots());
+    }
+
+    // Only confirmed players are split into teams
+    private static void makeTeams() {
+        ArrayList<Player> confirmed = game.getConfirmedPlayers();
+        if (confirmed.size() < 2) {
+            System.out.println("Need at least 2 confirmed players to make teams.");
+            return;
+        }
+        Team[] teams = TeamBalancer.makeTwoTeams(confirmed);
+        for (Team team : teams) {
+            System.out.println();
+            System.out.println(team.getName() + " (total skill " + team.getTotalSkill() + "):");
+            for (Player p : team.getPlayers()) {
+                System.out.println("  - " + p.getName() + " (skill " + p.getSkill() + ")");
+            }
+        }
     }
 
     // Keeps asking until the user types something. trim() removes spaces so
