@@ -7,6 +7,8 @@ Whenever my friends and I organize pickup soccer it is hard to keep track of who
 ## How It Works
 This progrma lets the organizer create one soccer game with a date, location, and player limit. They can then add players with a skill level, change each players RSVP status, view confirmed roster, and also split confirmed players into two teams with similar total skill. The game is saved to a file when the program exits and then is loaded back the next time the program is started. 
 
+![Flowchart](docs/flowchart.png)
+
 ## Tech Stack
 Language: Java
 Libraries and tools: Java's standard library only (Scanner, ArrayList, and java.io). Git and GitHub for version control.
