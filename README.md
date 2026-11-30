@@ -2,10 +2,12 @@
 A Java terminal program that helps an organizer set up a pickup soccer game, track who's coming, and split confirmed players into balanced teams. 
 
 ## The Problem
-Whenever my friends and I organize pickup soccer it is hard to keep track of who is coming and then once people have arrived to make balanced teams. This normally wastes a lot of time and people who are trying to play for only for a short amount of time waste their time making teams or playing on teams that are clearly unfair. 
+Whenever my friends and I organize pickup soccer it is hard to keep track of who is coming and then once people have arrived to make balanced teams. This normally wastes a lot of time and people who are trying to play for only a short amount of time waste their time making teams or playing on teams that are clearly unfair. 
 
 ## How It Works
-This progrma lets the organizer create one soccer game with a date, location, and player limit. They can then add players with a skill level, change each players RSVP status, view confirmed roster, and also split confirmed players into two teams with similar total skill. The game is saved to a file when the program exits and then is loaded back the next time the program is started. 
+This program lets the organizer create one soccer game with a date, location, and player limit. They can then add players with a skill level, change each player's RSVP status, view confirmed roster, and also split confirmed players into two teams with similar total skill. The game is saved to a file when the program exits and then is loaded back the next time the program is started. 
+
+![Flowchart](docs/flowchart.png)
 
 ## Tech Stack
 Language: Java
@@ -32,6 +34,7 @@ Example
 Input: create a game on 12/05 at Memorial Park with a limit of 4, add Alex (skill 5), Sam (4), Jordan (3), and Taylor (2), confirm all four, then view the roster and make teams. 
 
 Output:
+
 Game: 12/05 at Memorial Park
 Confirmed (4/4):
   - Alex (skill 5)
@@ -65,4 +68,4 @@ Choosing 6 (Exit) saves the game. Running java -cp out Main again prints Loaded 
 - [ ] Save more than one game at a time
 
 ## Demo
-Link: 
+Link: https://youtu.be/OhmIh53qxko 
