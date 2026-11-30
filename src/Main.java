@@ -89,7 +89,8 @@ public class Main {
         }
         String date = readNonEmpty("Date (e.g. 12/05): ");
         String location = readNonEmpty("Location: ");
-        int limit = readIntInRange("Player limit (2-22): ", 2, 22); // Capped at 22 to stay realistic
+        int limit = readIntInRange("Player limit (2-22): ", 2, 22); 
+            // Capped at 22 to stay realistic. Starts at 2 because doesn't make sense to have a game with 1 player.
         game = new Game(date, location, limit);
         System.out.println("Game created: " + date + " at " + location + " (" + limit + " players)");
     }
