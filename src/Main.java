@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class Main {
     private static Scanner scanner = new Scanner(System.in);
@@ -34,6 +35,11 @@ public class Main {
                     }
                     break;
                 case "5":
+                    if (gameExists()) {
+                        makeTeams();
+                    }
+                    break;
+                case "6":
                     if (game != null) {
                         if (GameStorage.save(game, SAVE_FILE)) {
                             System.out.println("Game saved.");
@@ -57,7 +63,8 @@ public class Main {
         System.out.println("2. Add player");
         System.out.println("3. Update RSVP");
         System.out.println("4. View roster");
-        System.out.println("5. Exit");
+        System.out.println("5. Make teams");
+        System.out.println("6. Exit");
         System.out.print("Choose an option: ");
     }
 
@@ -82,18 +89,21 @@ public class Main {
         }
         String date = readNonEmpty("Date (e.g. 12/05): ");
         String location = readNonEmpty("Location: ");
-        int limit = readPositiveInt("Player limit: ");
+        int limit = readIntInRange("Player limit (2-22): ", 2, 22); 
+            // Capped at 22 to stay realistic. Starts at 2 because doesn't make sense to have a game with 1 player.
         game = new Game(date, location, limit);
         System.out.println("Game created: " + date + " at " + location + " (" + limit + " players)");
     }
 
     private static void addPlayer() {
         String name = readNonEmpty("Player name: ");
-        if (game.addPlayer(name)) {
-            System.out.println(name + " added (not confirmed yet).");
-        } else {
+        if (game.findPlayer(name) != null) {
             System.out.println(name + " is already on the list.");
+            return;
         }
+        int skill = readIntInRange("Skill level (1-5): ", 1, 5);
+        game.addPlayer(name, skill);
+        System.out.println(name + " added (not confirmed yet).");
     }
 
     private static void updateRsvp() {
@@ -126,16 +136,33 @@ public class Main {
         System.out.println("Confirmed (" + game.getConfirmedCount() + "/" + game.getPlayerLimit() + "):");
         for (Player p : game.getPlayers()) {
             if (p.isConfirmed()) {
-                System.out.println("  - " + p.getName());
+                System.out.println("  - " + p.getName() + " (skill " + p.getSkill() + ")");
             }
         }
         System.out.println("Not confirmed:");
         for (Player p : game.getPlayers()) {
             if (!p.isConfirmed()) {
-                System.out.println("  - " + p.getName());
+                System.out.println("  - " + p.getName() + " (skill " + p.getSkill() + ")");
             }
         }
         System.out.println("Open spots: " + game.getOpenSpots());
+    }
+
+    // Only confirmed players are split into teams
+    private static void makeTeams() {
+        ArrayList<Player> confirmed = game.getConfirmedPlayers();
+        if (confirmed.size() < 2) {
+            System.out.println("Need at least 2 confirmed players to make teams.");
+            return;
+        }
+        Team[] teams = TeamBalancer.makeTwoTeams(confirmed);
+        for (Team team : teams) {
+            System.out.println();
+            System.out.println(team.getName() + " (total skill " + team.getTotalSkill() + "):");
+            for (Player p : team.getPlayers()) {
+                System.out.println("  - " + p.getName() + " (skill " + p.getSkill() + ")");
+            }
+        }
     }
 
     // Keeps asking until the user types something. trim() removes spaces so
@@ -151,17 +178,16 @@ public class Main {
         }
     }
 
-    // parseInt throws an exception on input that cannot be converted, so we catch it and
-    // ask again instead of letting the whole program crash.
-    private static int readPositiveInt(String prompt) {
+    // One helper for every number the program asks 
+    private static int readIntInRange(String prompt, int min, int max) {
         while (true) {
             String input = readNonEmpty(prompt);
             try {
                 int number = Integer.parseInt(input);
-                if (number > 0) {
+                if (number >= min && number <= max) {
                     return number;
                 }
-                System.out.println("Must be greater than 0. Try again.");
+                System.out.println("Enter a number from " + min + " to " + max + ".");
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a whole number.");
             }

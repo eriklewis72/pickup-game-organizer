@@ -11,7 +11,7 @@ public class GameStorage {
         try (PrintWriter pw = new PrintWriter(new FileWriter(filePath))) {
             pw.println(game.getDate() + "|" + game.getLocation() + "|" + game.getPlayerLimit());
             for (Player p : game.getPlayers()) {
-                pw.println(p.getName() + "|" + p.isConfirmed());
+                pw.println(p.getName() + "|" + p.isConfirmed() + "|" + p.getSkill());
             }
             return true;
         } catch (IOException e) {
@@ -34,10 +34,11 @@ public class GameStorage {
             String line;
             while ((line = br.readLine()) != null) {
                 String[] parts = line.split("\\|");
-                if (parts.length != 2) {
+                if (parts.length != 3) {
                     continue;
                 }
-                game.addPlayer(parts[0]);
+                int skill = Integer.parseInt(parts[2]);
+                game.addPlayer(parts[0], skill);
                 game.findPlayer(parts[0]).setConfirmed(Boolean.parseBoolean(parts[1]));
             }
             return game;
