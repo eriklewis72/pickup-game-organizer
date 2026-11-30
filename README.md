@@ -10,31 +10,40 @@ This program lets the organizer create one soccer game with a date, location, an
 ![Flowchart](docs/flowchart.png)
 
 ## Tech Stack
-Language: Java
-Libraries and tools: Java's standard library only (Scanner, ArrayList, and java.io). Git and GitHub for version control.
-Data storage: The game is saved to a plan text file, game-data.txt, in the folder the program is run from.
-External data sources: None.
-Interface: Terminal
+- **Language:** Java
+- **Libraries and tools:** Java's standard library only (Scanner, ArrayList, and java.io). Git and GitHub for version control.
+- **Data storage:** The game is saved to a plain text file, game-data.txt, in the folder the program is run from.
+- **External data sources:** None.
+- **Interface:** Terminal
 
 ## Setup and Run
-Requirments: Java JDK 17 or newer, and Git. Check that Java is installed with: "javac -version".
-1) Clone the repo
-    
-    git clone https://github.com/eriklewis72/pickup-game-organizer.git
-    cd pickup-game-organizer
-2) Compile
-    
-    javac -d out src/*.java
-3) Run
+Requirements: Java JDK 17 or newer, and Git. Check that Java is installed with:
+```
+javac -version
+```
 
-    java -cp out Main
-    
-Example
+**1. Clone the repo**
+```
+git clone https://github.com/eriklewis72/pickup-game-organizer.git
+cd pickup-game-organizer
+```
 
-Input: create a game on 12/05 at Memorial Park with a limit of 4, add Alex (skill 5), Sam (4), Jordan (3), and Taylor (2), confirm all four, then view the roster and make teams. 
+**2. Compile**
+```
+javac -d out src/*.java
+```
+
+**3. Run**
+```
+java -cp out Main
+```
+
+### Example
+
+Input: create a game on 12/05 at Memorial Park with a limit of 4, add Alex (skill 5), Sam (4), Jordan (3), and Taylor (2), confirm all four, then view the roster and make teams.
 
 Output:
-
+```
 Game: 12/05 at Memorial Park
 Confirmed (4/4):
   - Alex (skill 5)
@@ -51,9 +60,9 @@ Team A (total skill 7):
 Team B (total skill 7):
   - Sam (skill 4)
   - Jordan (skill 3)
+```
 
-Choosing 6 (Exit) saves the game. Running java -cp out Main again prints Loaded saved game: 12/05 at Memorial Park
-
+Choosing 6 (Exit) saves the game. Running `java -cp out Main` again prints `Loaded saved game: 12/05 at Memorial Park`.
 ## Roadmap
 
 - [x] Create a soccer game with a date, location, and player limit
